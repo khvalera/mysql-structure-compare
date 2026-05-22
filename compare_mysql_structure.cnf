@@ -1,0 +1,45 @@
+# compare_mysql_structure.cnf
+#
+# Main single configuration file for compare_mysql_structure.sh.
+# Edit host/user/password and db-a/db-b before running the script.
+#
+# Security:
+#   chmod 600 compare_mysql_structure.cnf
+#
+# Important:
+# - Connection options go into [client-a] and [client-b].
+# - Database names go into [compare_mysql_structure].
+# - Do NOT put db-a/db-b into [client-a]/[client-b].
+# - If password is empty, use password= or remove the password line.
+# - ssl-mode=disabled is safe for old/internal servers without TLS.
+# - If your server requires SSL, change it to ssl-mode=required.
+
+[client-a]
+host=192.168.1.10
+port=3306
+user=compare_user
+password=PASSWORD_A
+
+[client-b]
+host=192.168.1.20
+port=3306
+user=compare_user
+password=PASSWORD_B
+
+[compare_mysql_structure]
+db-a=old_db
+db-b=new_db
+
+# auto | disabled | preferred | required
+ssl-mode=disabled
+
+# Screen language: auto | uk | en
+# auto uses LC_ALL/LC_MESSAGES/LANG.
+lang=auto
+
+# Character encoding for old MySQL 5.x / cp1251 databases.
+# The client asks for UTF-8 output; if metadata bytes are not valid UTF-8,
+# the script will convert them from source-charset to UTF-8.
+client-charset=utf8
+encoding-fix=auto
+source-charset=cp1251

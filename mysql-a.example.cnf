@@ -1,0 +1,14 @@
+# Legacy split config for side A.
+# Preferred new mode is one file: compare_mysql_structure.cnf.
+
+[client]
+host=192.168.1.10
+port=3306
+user=compare_user
+password=PASSWORD_A
+
+[compare_mysql_structure]
+side=a
+db-a=old_db
+# Generic alias is supported when side=a is set:
+db=old_db
